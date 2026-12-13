@@ -7,34 +7,33 @@
 #
 # kern is a Linux runtime. On a Mac it runs in a small Lima VM: this formula installs Lima and a
 # `kern` command, and the first `kern` (and the first after an upgrade) makes the VM and installs kern
-# 0.63.1 in it with the release's own install.sh, the same as the one-line install. On Linux the
+# 0.63.2 in it with the release's own install.sh, the same as the one-line install. On Linux the
 # release's static binary is installed as is.
 class Kern < Formula
   desc "Rootless container runtime and sandbox for AI agents"
   homepage "https://getkern.dev"
   license "Apache-2.0"
-  revision 1
 
   on_macos do
     on_arm do
-      url "https://github.com/getkern/kern/releases/download/v0.63.1/install.sh"
-      sha256 "32cd20d5b03a2503abd2a69064a12ce9ebb0fd88a6e99c39ef4b20839d355db9"
+      url "https://github.com/getkern/kern/releases/download/v0.63.2/install.sh"
+      sha256 "0949811738d49359fc0cb9dcc4f546ffe82b1f1ca61a4f1caee65c2a5abe6fd9"
     end
     on_intel do
-      url "https://github.com/getkern/kern/releases/download/v0.63.1/install.sh"
-      sha256 "32cd20d5b03a2503abd2a69064a12ce9ebb0fd88a6e99c39ef4b20839d355db9"
+      url "https://github.com/getkern/kern/releases/download/v0.63.2/install.sh"
+      sha256 "0949811738d49359fc0cb9dcc4f546ffe82b1f1ca61a4f1caee65c2a5abe6fd9"
     end
     depends_on "lima"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/getkern/kern/releases/download/v0.63.1/kern-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "2fea1ae3313b6512b30bf7000f792c95f57217de9c7937529e2d21a9ded6f7ac"
+      url "https://github.com/getkern/kern/releases/download/v0.63.2/kern-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "b123c029719d4a35c64f178512c7ab18c7c38fe2618b354114bb71edd6631fb0"
     end
     on_arm do
-      url "https://github.com/getkern/kern/releases/download/v0.63.1/kern-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "0f4ca58538680e2b58be7a35257ff7352191b69ab7f9a83098e6088d6b43b617"
+      url "https://github.com/getkern/kern/releases/download/v0.63.2/kern-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "c7809de1e11e5dcdfb046a312b927ef29b720ba3834ed14672981c47bf90fa15"
     end
   end
 
