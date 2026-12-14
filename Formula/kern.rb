@@ -7,7 +7,7 @@
 #
 # kern is a Linux runtime. On a Mac it runs in a small Lima VM: this formula installs Lima and a
 # `kern` command, and the first `kern` (and the first after an upgrade) makes the VM and installs kern
-# 0.63.2 in it with the release's own install.sh, the same as the one-line install. On Linux the
+# 0.63.5 in it with the release's own install.sh, the same as the one-line install. On Linux the
 # release's static binary is installed as is.
 class Kern < Formula
   desc "Rootless container runtime and sandbox for AI agents"
@@ -16,24 +16,24 @@ class Kern < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/getkern/kern/releases/download/v0.63.2/install.sh"
-      sha256 "0949811738d49359fc0cb9dcc4f546ffe82b1f1ca61a4f1caee65c2a5abe6fd9"
+      url "https://github.com/getkern/kern/releases/download/v0.63.5/install.sh"
+      sha256 "f8de26c3ad9988e9bb30f85950cb97182aa6d65e0f455826a0809d9d04269fae"
     end
     on_intel do
-      url "https://github.com/getkern/kern/releases/download/v0.63.2/install.sh"
-      sha256 "0949811738d49359fc0cb9dcc4f546ffe82b1f1ca61a4f1caee65c2a5abe6fd9"
+      url "https://github.com/getkern/kern/releases/download/v0.63.5/install.sh"
+      sha256 "f8de26c3ad9988e9bb30f85950cb97182aa6d65e0f455826a0809d9d04269fae"
     end
     depends_on "lima"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/getkern/kern/releases/download/v0.63.2/kern-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "b123c029719d4a35c64f178512c7ab18c7c38fe2618b354114bb71edd6631fb0"
+      url "https://github.com/getkern/kern/releases/download/v0.63.5/kern-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "fe626028ea2521806693da44332a05fd0e52e98432bc0ec94c6cc1c75ed3c071"
     end
     on_arm do
-      url "https://github.com/getkern/kern/releases/download/v0.63.2/kern-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "c7809de1e11e5dcdfb046a312b927ef29b720ba3834ed14672981c47bf90fa15"
+      url "https://github.com/getkern/kern/releases/download/v0.63.5/kern-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "781476ddd9099f43c302c73f364eec297482300da08ef9d202095ea5512e2e35"
     end
   end
 
@@ -47,6 +47,11 @@ class Kern < Formula
         set -eu
         v="#{version}"
         dir="$HOME/.kern/brew"
+        # `kern uninstall` before anything is set up: it removes the VM, so it must not make one first.
+        if [ "${1:-}" = uninstall ]; then
+          shift
+          KERN_UNINSTALL=1 exec sh "#{libexec}/install.sh" "$@"
+        fi
         if [ ! -x "$dir/kern" ] || [ "$(cat "$dir/version" 2>/dev/null)" != "$v" ]; then
           # `kern --version` answers at once: run to check the install, it made the whole VM first
           # (about a minute, seen on a new Mac, 13/12). The VM's kern is this same version.
@@ -72,9 +77,9 @@ class Kern < Formula
         The first `kern` command makes kern's Lima VM (Ubuntu, about 200 MB, once). Your home
         folder is shared with the VM, writable, so kern runs in the directory you are in.
         Lima is a dependency: brew installs it, or upgrades the one already here.
-        To remove kern with its VM and images, the VM first (brew also removes a Lima it
-        installed for kern, and with it the command that deletes the VM):
-          limactl delete --force kern && rm -rf ~/.kern/brew ~/.kern/lima-start.log ~/.kern/docker.sock && brew uninstall getkern/tap/kern
+        To remove kern with its VM and images (it shows what it removes; --yes removes it,
+        this package included):
+          kern uninstall
       EOS
     end
   end
