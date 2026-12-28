@@ -7,7 +7,7 @@
 #
 # kern is a Linux runtime. On a Mac it runs in a small Lima VM: this formula installs Lima and a
 # `kern` command, and the first `kern` (and the first after an upgrade) makes the VM and installs kern
-# 0.63.7 in it with the release's own install.sh, the same as the one-line install. On Linux the
+# 0.63.8 in it with the release's own install.sh, the same as the one-line install. On Linux the
 # release's static binary is installed as is.
 class Kern < Formula
   desc "Rootless container runtime and sandbox for AI agents"
@@ -16,24 +16,24 @@ class Kern < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/getkern/kern/releases/download/v0.63.7/install.sh"
-      sha256 "1e5b986d7af0a60df3ba040162df74f284291830f3b3b5dd55b4497258ed8868"
+      url "https://github.com/getkern/kern/releases/download/v0.63.8/install.sh"
+      sha256 "f413d185da976db30f652ffa186318440758fde61531d5fd2f47595469975436"
     end
     on_intel do
-      url "https://github.com/getkern/kern/releases/download/v0.63.7/install.sh"
-      sha256 "1e5b986d7af0a60df3ba040162df74f284291830f3b3b5dd55b4497258ed8868"
+      url "https://github.com/getkern/kern/releases/download/v0.63.8/install.sh"
+      sha256 "f413d185da976db30f652ffa186318440758fde61531d5fd2f47595469975436"
     end
     depends_on "lima"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/getkern/kern/releases/download/v0.63.7/kern-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "7f9c580bb03acfc0e1c25bc84598e97601f9e8077eebdcd1a057c9e1888a08a1"
+      url "https://github.com/getkern/kern/releases/download/v0.63.8/kern-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "cbce2e82dd80d6ae44d2c01c19a8ae6f910e0c93d90b4c2d4dd9e79a2b037de5"
     end
     on_arm do
-      url "https://github.com/getkern/kern/releases/download/v0.63.7/kern-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "c1f11f52ee1b5247a7e907923bd38aaf4d35ad6e19533e7b96e430a2b635b005"
+      url "https://github.com/getkern/kern/releases/download/v0.63.8/kern-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "18d2c18d78131dae6ce82ba88ae9189b853603718d907784ec74d238d164ef98"
     end
   end
 
